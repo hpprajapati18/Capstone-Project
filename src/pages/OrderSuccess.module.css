@@ -1,0 +1,56 @@
+.page { min-height: 100vh; padding: calc(var(--nav-h) + 40px) 0 80px; display: flex; align-items: flex-start; justify-content: center; }
+.inner { max-width: 680px; width: 100%; padding: 0 28px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; animation: fadeUp .5s ease; }
+
+.iconWrap { position: relative; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.successRing {
+  position: absolute; width: 110px; height: 110px; border-radius: 50%;
+  border: 3px solid var(--green); opacity: .3;
+  animation: ping 1.5s ease-out infinite;
+}
+@keyframes ping { 0%{transform:scale(1);opacity:.4;} 100%{transform:scale(1.6);opacity:0;} }
+.checkIcon { color: var(--green); filter: drop-shadow(0 0 20px rgba(76,175,125,.5)); }
+
+.heading { font-family: var(--font-display); font-size: 3rem; letter-spacing: .04em; }
+.sub { color: var(--text-soft); font-size: 1.05rem; }
+.orderId { font-size: .85rem; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px; }
+
+/* Tracker */
+.tracker { display: flex; align-items: flex-start; justify-content: center; gap: 0; width: 100%; padding: 32px 16px 24px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.trackStep { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; position: relative; }
+.trackIconWrap { position: relative; display: flex; align-items: center; justify-content: center; }
+.trackIcon { font-size: 1.6rem; display: block; filter: grayscale(1); transition: filter .5s ease; }
+.trackDone .trackIcon { filter: grayscale(0); }
+.trackPulse { position: absolute; width: 48px; height: 48px; border-radius: 50%; background: var(--green); opacity: .15; animation: ping .8s ease-out infinite; }
+.trackLabel { font-size: .75rem; color: var(--text-muted); text-align: center; line-height: 1.3; transition: color .3s; max-width: 80px; }
+.trackDone .trackLabel { color: var(--green); font-weight: 600; }
+.trackLine { position: absolute; top: 20px; left: 50%; width: 100%; height: 2px; background: var(--border); z-index: -1; transition: background .5s; }
+.trackLineDone { background: var(--green); }
+
+/* ETA card */
+.etaCard {
+  width: 100%; display: flex; align-items: center;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 20px 28px; gap: 0;
+}
+.etaItem { flex: 1; display: flex; align-items: center; gap: 12px; }
+.etaIcon { color: var(--fire); flex-shrink: 0; }
+.etaItem strong { display: block; font-size: .82rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+.etaItem p { font-size: .9rem; font-weight: 600; color: var(--text); }
+.etaDivider { width: 1px; height: 48px; background: var(--border); margin: 0 20px; flex-shrink: 0; }
+
+/* Rider animation */
+.riderAnim { width: 100%; position: relative; height: 60px; overflow: hidden; }
+.rider { position: absolute; font-size: 2rem; animation: riderDrive 4s linear infinite; bottom: 8px; }
+@keyframes riderDrive { from{left:-60px;} to{left:calc(100% + 60px);} }
+.road { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: repeating-linear-gradient(90deg, var(--border) 0, var(--border) 20px, transparent 20px, transparent 40px); animation: roadMove 0.5s linear infinite; }
+@keyframes roadMove { from{background-position:0 0;} to{background-position:-40px 0;} }
+
+.actions { display: flex; gap: 12px; }
+.homeBtn { padding: 13px 32px; background: var(--fire); color: #fff; border-radius: 12px; font-weight: 700; font-size: 1rem; transition: var(--trans); }
+.homeBtn:hover { background: var(--fire-dim); box-shadow: var(--glow); transform: translateY(-1px); }
+.helpNote { font-size: .8rem; color: var(--text-muted); }
+
+@media (max-width: 600px) {
+  .etaCard { flex-direction: column; gap: 16px; }
+  .etaDivider { width: 100%; height: 1px; margin: 0; }
+}

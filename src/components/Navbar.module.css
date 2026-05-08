@@ -1,0 +1,113 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-h);
+  background: rgba(14,14,14,.6);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: var(--trans);
+}
+.scrolled {
+  background: rgba(14,14,14,.92);
+  border-bottom-color: var(--border);
+  box-shadow: 0 4px 32px rgba(0,0,0,.4);
+}
+.inner {
+  max-width: 1300px; margin: 0 auto;
+  padding: 0 28px; height: 100%;
+  display: flex; align-items: center; gap: 20px;
+}
+
+/* Logo */
+.logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.logoIcon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--fire); display: flex; align-items: center;
+  justify-content: center; color: #fff;
+  box-shadow: 0 0 20px rgba(255,90,31,.4);
+}
+.logo span {
+  font-family: var(--font-display); font-size: 1.7rem;
+  color: var(--text); letter-spacing: .08em;
+}
+
+/* Nav links */
+.links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.link {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 8px;
+  font-size: .875rem; font-weight: 500;
+  color: var(--text-soft); transition: var(--trans);
+}
+.link:hover { color: var(--text); background: var(--surface); }
+.link.active { color: var(--fire); }
+
+/* Actions */
+.actions { display: flex; align-items: center; gap: 4px; margin-left: 16px; }
+.iconBtn {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: 10px;
+  color: var(--text-soft); transition: var(--trans);
+}
+.iconBtn:hover { color: var(--text); background: var(--surface); }
+
+.cartBtn {
+  width: auto; padding: 0 14px; gap: 6px;
+  background: var(--fire); color: #fff !important;
+  border-radius: 10px; font-weight: 600; font-size: .85rem;
+}
+.cartBtn:hover { background: var(--fire-dim); transform: translateY(-1px); box-shadow: var(--glow); }
+.cartLabel { display: none; }
+
+.badge {
+  position: absolute; top: 5px; right: 5px;
+  min-width: 17px; height: 17px; border-radius: 9px;
+  background: var(--surface2); color: var(--text);
+  font-size: .65rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 4px; animation: pop .25s ease;
+}
+.fireBadge {
+  position: relative; top: auto; right: auto;
+  background: rgba(255,255,255,.25); color: #fff;
+}
+
+.menuBtn { display: none; color: var(--text-soft); width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 10px; transition: var(--trans); }
+.menuBtn:hover { background: var(--surface); color: var(--text); }
+
+/* Search bar */
+.searchBar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 28px 12px; border-top: 1px solid var(--border);
+  background: var(--bg2); animation: fadeIn .2s ease;
+}
+.searchIcon { color: var(--text-muted); flex-shrink: 0; }
+.searchInput {
+  flex: 1; background: none; border: none; outline: none;
+  font-size: .95rem; color: var(--text);
+}
+.searchInput::placeholder { color: var(--text-muted); }
+.searchClose { color: var(--text-muted); display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; transition: var(--trans); }
+.searchClose:hover { color: var(--text); background: var(--surface); }
+
+/* Drawer */
+.drawer {
+  position: fixed; top: var(--nav-h); left: 0; right: 0;
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  padding: 8px 0; z-index: 199; display: none;
+  flex-direction: column; animation: fadeIn .2s ease;
+}
+.drawerLink {
+  padding: 14px 28px; font-size: .95rem; color: var(--text-soft);
+  transition: var(--trans); border-bottom: 1px solid var(--border);
+}
+.drawerLink:last-child { border-bottom: none; }
+.drawerLink:hover { background: var(--surface); color: var(--text); padding-left: 36px; }
+
+@media (max-width: 768px) {
+  .links { display: none; }
+  .menuBtn { display: flex; }
+  .drawer { display: flex; }
+  .cartLabel { display: inline; }
+  .cartBtn { width: 42px; padding: 0; }
+  .cartLabel { display: none; }
+}
